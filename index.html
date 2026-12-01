@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estratégia básica do Blackjack — tabela interativa</title>
+<meta name="description" content="Tabela de estratégia básica do blackjack: o que fazer com cada mão contra cada carta do crupiê. Hit, stand, double e split.">
+<style>
+:root{--bg:#0f1410;--card:#171f18;--line:#27352a;--ink:#eef3ec;--mut:#93a396;--acc:#d4b064}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:22px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font:600 clamp(24px,3.6vw,34px)/1.2 Georgia,serif;margin:0 0 6px;letter-spacing:-.02em}
+.lede{color:var(--mut);margin:0 0 22px;font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px;overflow-x:auto}
+h2{font:600 17px/1.3 Georgia,serif;margin:0 0 12px}
+table{border-collapse:collapse;font-size:13px;min-width:640px;width:100%}
+th,td{padding:7px 8px;text-align:center;border:1px solid var(--line)}
+th{background:#0b120d;color:var(--mut);font-weight:500}
+td:first-child,th:first-child{text-align:left;background:#0b120d;color:var(--ink);font-weight:600;white-space:nowrap}
+.H{background:#1d3d28;color:#8ee0a8}
+.S{background:#3d1f1f;color:#f0a8a8}
+.D{background:#3d3519;color:#efd08a}
+.P{background:#1f2c3d;color:#93c5f0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:14px}
+.sim div{background:#0b120d;border:1px solid var(--line);border-radius:8px;padding:11px}
+.sim span{display:block;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sim b{font-size:18px}
+button{padding:10px 16px;border-radius:7px;border:1px solid var(--line);background:#22301f;color:var(--ink);font-size:14px;cursor:pointer}
+button:hover{background:#2b3d27}
+footer{color:var(--mut);font-size:13px;margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Estratégia básica do blackjack</h1>
+  <p class="lede">A decisão matematicamente correta para cada mão contra a carta aberta do crupiê. Base: 21, 4–8 baralhos, dealer para em 17 suave.</p>
+
+  <div class="card">
+    <h2>Mãos difíceis (sem ás)</h2>
+    <table id="hard"></table>
+    <div class="legend">
+      <span><i class="H"></i>Hit — pedir carta</span>
+      <span><i class="S"></i>Stand — parar</span>
+      <span><i class="D"></i>Double — dobrar</span>
+      <span><i class="P"></i>Split — dividir</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Mãos suaves (com ás valendo 11)</h2>
+    <table id="soft"></table>
+  </div>
+
+  <div class="card">
+    <h2>Pares</h2>
+    <table id="pairs"></table>
+  </div>
+
+  <div class="card">
+    <h2>Tabela de referência</h2>
+    <div class="sim">
+      <div><span>Vantagem da casa</span><b>0,5%</b></div>
+      <div><span>Com estratégia básica</span><b>&lt;1%</b></div>
+      <div><span>Pagar natural</span><b>3:2</b></div>
+    </div>
+    <p style="color:var(--mut);font-size:14px;margin:0">A estratégia básica reduz a vantagem da casa ao mínimo, mas não elimina. Blackjack perfeito continuamente é raro — a margem está no longo prazo.</p>
+  </div>
+
+  <footer>
+    Ferramenta educacional. Resultado de cada rodada é aleatório.
+    Guia completo: <a href="https://mesa21br.top/?utm_source=github&utm_medium=referral">regras do blackjack e mesa ao vivo</a>.
+  </footer>
+</div>
+<script>
+const DEALER = ['2','3','4','5','6','7','8','9','10','A'];
+
+// H=hit, S=stand, D=double (se puder) / hit, P=split
+const HARD = {
+  17: ['S','S','S','S','S','S','S','S','S','S'],
+  16: ['S','S','S','S','S','H','H','H','H','H'],
+  15: ['S','S','S','S','S','H','H','H','H','H'],
+  14: ['S','S','S','S','S','H','H','H','H','H'],
+  13: ['S','S','S','S','S','H','H','H','H','H'],
+  12: ['H','H','S','S','S','H','H','H','H','H'],
+  11: ['D','D','D','D','D','D','D','D','D','H'],
+  10: ['D','D','D','D','D','D','D','D','H','H'],
+  9:  ['H','D','D','D','D','H','H','H','H','H'],
+  8:  ['H','H','H','H','H','H','H','H','H','H'],
+  7:  ['H','H','H','H','H','H','H','H','H','H'],
+  6:  ['H','H','H','H','H','H','H','H','H','H'],
+  5:  ['H','H','H','H','H','H','H','H','H','H'],
+};
+const SOFT = {
+  'A9': ['S','S','S','S','S','S','S','S','S','S'],
+  'A8': ['S','S','S','S','S','S','S','S','S','S'],
+  'A7': ['S','D','D','D','D','S','S','H','H','H'],
+  'A6': ['H','D','D','D','D','H','H','H','H','H'],
+  'A5': ['H','H','D','D','D','H','H','H','H','H'],
+  'A4': ['H','H','D','D','D','H','H','H','H','H'],
+  'A3': ['H','H','H','D','D','H','H','H','H','H'],
+  'A2': ['H','H','H','D','D','H','H','H','H','H'],
+};
+const PAIRS = {
+  'A-A': ['P','P','P','P','P','P','P','P','P','P'],
+  '10-10': ['S','S','S','S','S','S','S','S','S','S'],
+  '9-9': ['P','P','P','P','P','S','P','P','S','S'],
+  '8-8': ['P','P','P','P','P','P','P','P','P','P'],
+  '7-7': ['P','P','P','P','P','P','H','H','H','H'],
+  '6-6': ['P','P','P','P','P','H','H','H','H','H'],
+  '5-5': ['D','D','D','D','D','D','D','D','H','H'],
+  '4-4': ['H','H','H','P','P','H','H','H','H','H'],
+  '3-3': ['P','P','P','P','P','P','H','H','H','H'],
+  '2-2': ['P','P','P','P','P','P','H','H','H','H'],
+};
+
+function render(id, data, label) {
+  let html = '<thead><tr><th>' + label + '</th>' + DEALER.map(d => `<th>${d}</th>`).join('') + '</tr></thead><tbody>';
+  for (const [row, cells] of Object.entries(data)) {
+    html += `<tr><td>${row}</td>` + cells.map(c => `<td class="${c}">${c}</td>`).join('') + '</tr>';
+  }
+  html += '</tbody>';
+  document.getElementById(id).innerHTML = html;
+}
+
+render('hard', HARD, 'Sua mão');
+render('soft', SOFT, 'Sua mão');
+render('pairs', PAIRS, 'Seu par');
+</script>
+</body>
+</html>
